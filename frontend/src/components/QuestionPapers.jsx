@@ -342,12 +342,26 @@ const QuestionPapers = () => {
                     <span className="text-sm bg-blue-100 text-blue-800 px-3 py-1 rounded-full">
                       {paper.size}
                     </span>
-                    <Button 
-                      size="sm" 
-                      className="bg-blue-600 hover:bg-blue-700 text-white"
-                    >
-                      View PDF
-                    </Button>
+                    <div className="flex gap-2">
+                      <Button 
+                        size="sm" 
+                        variant="outline"
+                        className="border-blue-300 text-blue-600 hover:bg-blue-50"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDownloadPDF(paper);
+                        }}
+                      >
+                        <Download className="w-4 h-4 mr-1" />
+                        Download
+                      </Button>
+                      <Button 
+                        size="sm" 
+                        className="bg-blue-600 hover:bg-blue-700 text-white"
+                      >
+                        View PDF
+                      </Button>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
