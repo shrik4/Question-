@@ -145,6 +145,19 @@ const QuestionPapers = () => {
     setSearchTerm('');
   };
 
+  const handleDownloadPDF = (paper) => {
+    // Create a mock PDF download - in a real app this would download the actual file
+    const link = document.createElement('a');
+    link.href = '#'; // In real app, this would be the actual PDF URL
+    link.download = paper.title;
+    link.click();
+    
+    toast({
+      title: "Download Started",
+      description: `Downloading ${paper.title}`,
+    });
+  };
+
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file && file.type === 'application/pdf') {
