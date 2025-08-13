@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, FolderPlus, Upload, FileText, Calendar, X } from 'lucide-react';
+import { Search, FolderPlus, Upload, FileText, Calendar, X, ArrowLeft, File } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
@@ -20,6 +20,8 @@ const QuestionPapers = () => {
   const [uploadData, setUploadData] = useState({ folderId: '', file: null });
   const [currentPage, setCurrentPage] = useState(1);
   const [isDragOver, setIsDragOver] = useState(false);
+  const [currentFolder, setCurrentFolder] = useState(null);
+  const [viewMode, setViewMode] = useState('folders'); // 'folders' or 'papers'
   const { toast } = useToast();
 
   const itemsPerPage = 6;
