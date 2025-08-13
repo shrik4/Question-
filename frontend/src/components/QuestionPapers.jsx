@@ -244,50 +244,118 @@ const QuestionPapers = () => {
         {/* Breadcrumb */}
         <div className="flex items-center mb-6">
           <div className="flex items-center text-blue-600">
-            <FolderPlus className="w-4 h-4 mr-1" />
-            <span className="text-sm font-medium">Root</span>
+            {viewMode === 'folders' ? (
+              <>
+                <FolderPlus className="w-4 h-4 mr-1" />
+                <span className="text-sm font-medium">Root</span>
+              </>
+            ) : (
+              <>
+                <button 
+                  onClick={handleBackToFolders}
+                  className="flex items-center text-blue-600 hover:text-blue-800 transition-colors mr-2"
+                >
+                  <ArrowLeft className="w-4 h-4 mr-1" />
+                  <span className="text-sm font-medium">Root</span>
+                </button>
+                <span className="text-blue-400 mx-2">/</span>
+                <FolderPlus className="w-4 h-4 mr-1" />
+                <span className="text-sm font-medium">{currentFolder?.name}</span>
+              </>
+            )}
           </div>
         </div>
 
-        {/* Folders Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-          {currentFolders.map((folder) => (
-            <Card key={folder.id} className="hover:shadow-lg transition-all duration-200 border-blue-200 hover:border-blue-400">
-              <CardHeader className="pb-3">
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center">
-                    <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mr-3">
-                      <FileText className="w-6 h-6 text-orange-600" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg text-blue-900">{folder.name}</CardTitle>
-                      <div className="flex items-center text-sm text-blue-600 mt-1">
-                        <Calendar className="w-4 h-4 mr-1" />
-                        Created {folder.createdAt}
+        {/* Content Grid */}
+        {viewMode === 'folders' ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            {displayItems.map((folder) => (
+              <Card 
+                key={folder.id} 
+                className="hover:shadow-lg transition-all duration-200 border-blue-200 hover:border-blue-400 cursor-pointer"
+                onClick={() => handleFolderClick(folder)}
+              >
+                <CardHeader className="pb-3">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center">
+                      <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mr-3">
+                        <FileText className="w-6 h-6 text-orange-600" />
+                      </div>
+                      <div>
+                        <CardTitle className="text-lg text-blue-900">{folder.name}</CardTitle>
+                        <div className="flex items-center text-sm text-blue-600 mt-1">
+                          <Calendar className="w-4 h-4 mr-1" />
+                          Created {folder.createdAt}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-blue-700 mb-3">
-                  {folder.description}
-                </CardDescription>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm bg-blue-100 text-blue-800 px-3 py-1 rounded-full">
-                    {folder.paperCount} PDF{folder.paperCount !== 1 ? 's' : ''}
-                  </span>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription className="text-blue-700 mb-3">
+                    {folder.description}
+                  </CardDescription>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm bg-blue-100 text-blue-800 px-3 py-1 rounded-full">
+                      {folder.paperCount} PDF{folder.paperCount !== 1 ? 's' : ''}
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            {displayItems.map((paper) => (
+              <Card key={paper.id} className="hover:shadow-lg transition-all duration-200 border-blue-200 hover:border-blue-400">
+                <CardHeader className="pb-3">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center">
+                      <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-3">
+                        <File className="w-6 h-6 text-red-600" />
+                      </div>
+                      <div>
+                        <CardTitle className="text-lg text-blue-900 truncate">{paper.title}</CardTitle>
+                        <div className="flex items-center text-sm text-blue-600 mt-1">
+                          <Calendar className="w-4 h-4 mr-1" />
+                          Uploaded {paper.uploadedAt}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm bg-blue-100 text-blue-800 px-3 py-1 rounded-full">
+                      {paper.size}
+                    </span>
+                    <Button 
+                      size="sm" 
+                      className="bg-blue-600 hover:bg-blue-700 text-white"
+                    >
+                      View PDF
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
 
-        {filteredFolders.length === 0 && (
+        {currentItems.length === 0 && (
           <div className="text-center py-12">
             <FileText className="w-16 h-16 text-blue-300 mx-auto mb-4" />
-            <h3 className="text-xl font-medium text-blue-900 mb-2">No folders found</h3>
-            <p className="text-blue-600">Create your first folder to get started</p>
+            {viewMode === 'folders' ? (
+              <>
+                <h3 className="text-xl font-medium text-blue-900 mb-2">No folders found</h3>
+                <p className="text-blue-600">Create your first folder to get started</p>
+              </>
+            ) : (
+              <>
+                <h3 className="text-xl font-medium text-blue-900 mb-2">No papers found</h3>
+                <p className="text-blue-600">Upload your first paper to this folder</p>
+              </>
+            )}
           </div>
         )}
 
