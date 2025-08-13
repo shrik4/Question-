@@ -189,9 +189,15 @@ const QuestionPapers = () => {
     folder.description.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const totalPages = Math.ceil(filteredFolders.length / itemsPerPage);
+  const filteredPapers = papers.filter(paper =>
+    paper.folderId === currentFolder?.id &&
+    paper.title.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const currentItems = viewMode === 'folders' ? filteredFolders : filteredPapers;
+  const totalPages = Math.ceil(currentItems.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
-  const currentFolders = filteredFolders.slice(startIndex, startIndex + itemsPerPage);
+  const displayItems = currentItems.slice(startIndex, startIndex + itemsPerPage);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
