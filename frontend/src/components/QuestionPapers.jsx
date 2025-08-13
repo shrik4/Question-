@@ -131,6 +131,20 @@ const QuestionPapers = () => {
     });
   };
 
+  const handleFolderClick = (folder) => {
+    setCurrentFolder(folder);
+    setViewMode('papers');
+    setCurrentPage(1);
+    setSearchTerm('');
+  };
+
+  const handleBackToFolders = () => {
+    setCurrentFolder(null);
+    setViewMode('folders');
+    setCurrentPage(1);
+    setSearchTerm('');
+  };
+
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file && file.type === 'application/pdf') {
